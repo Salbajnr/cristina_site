@@ -13,7 +13,7 @@ const jsonResponse = (value: unknown, status = 200) =>
     headers: { "content-type": "application/json" },
   });
 
-const fail = (error: { message?: string }) => {
+const fail = (error: { message?: string }): never => {
   throw new Error(error.message || "Supabase request failed");
 };
 
@@ -217,7 +217,8 @@ export const supabaseApiRequest: ApiRequestHandler = async (input, init) => {
           }
           const { data, error } = await database.from("content_comments").insert({ content_id: id, author_name: authorName, body: commentBody }).select("id,content_id,author_name,body,created_at").single();
           if (error) fail(error);
-          return jsonResponse({ id: data.id, contentId: data.content_id, authorName: data.author_name, body: data.body, createdAt: data.created_at }, 201);
+          if (!data) fail({ message: "Comment was not created" });
+          return jsonResponse({ id: data!.id, contentId: data!.content_id, authorName: data!.author_name, body: data!.body, createdAt: data!.created_at }, 201);
         }
       } else if (method === "GET") {
         const { data, error } = await database.from("content").select("*").eq("id", id).maybeSingle();
@@ -272,7 +273,8 @@ export const supabaseApiRequest: ApiRequestHandler = async (input, init) => {
       if (match[2] && method === "POST") {
         const { data, error } = await database.from("comments").insert({ post_id: id, author_name: body.authorName, body: body.body }).select("id,post_id,author_name,body,created_at").single();
         if (error) fail(error);
-        return jsonResponse({ id: data.id, postId: data.post_id, authorName: data.author_name, body: data.body, createdAt: data.created_at }, 201);
+        if (!data) fail({ message: "Comment was not created" });
+        return jsonResponse({ id: data!.id, postId: data!.post_id, authorName: data!.author_name, body: data!.body, createdAt: data!.created_at }, 201);
       }
       if (method === "GET") {
         const { data, error } = await database.from("posts").select("*").eq("id", id).maybeSingle();
