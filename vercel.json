@@ -1,17 +1,18 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "env": {
     "NODE_ENV": "production",
     "PNPM_HOME": ".pnpm"
   },
-  "buildCommand": "pnpm run build",
+  "buildCommand": "pnpm --filter @workspace/cristina-site run build",
   "installCommand": "pnpm install --frozen-lockfile",
   "framework": "vite",
-  "routes": [
+  "outputDirectory": "apps/client/dist/public",
+  "rewrites": [
     {
-      "src": "^/(?!api).*",
-      "dest": "/index.html",
-      "status": 200
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
