@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useGetProfile, useGetSiteStats } from "@workspace/api-client-react";
 import { ShieldCheck, Star, Check, Zap, Heart, Lock } from "lucide-react";
-import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useUserAuth } from "@/hooks/use-user-auth";
 import { useToast } from "@/hooks/use-toast";
@@ -134,6 +133,11 @@ export default function Subscriptions() {
               Subscription status could not be loaded.
             </p>
           )}
+          <Card className="border-amber-500/30 bg-amber-500/10">
+            <CardContent className="p-4 text-sm text-amber-100">
+              Paid subscriptions are not enabled yet. Stripe configuration and checkout setup are still pending.
+            </CardContent>
+          </Card>
           <div className="text-center space-y-2">
             <h1 className="font-serif text-3xl font-bold text-foreground">Subscribe to Cristina</h1>
             <p className="text-muted-foreground">
@@ -177,17 +181,12 @@ export default function Subscriptions() {
                       {activeSubscriptions.length > 0 ? "Manage your active subscription above" : "Subscription status unavailable"}
                     </Button>
                   ) : (
-                    <Link href={`/checkout?plan=${plan.id}`} className="block">
-                      <Button
-                        className={`w-full rounded-full py-5 text-base font-medium transition-all ${
-                          plan.highlight
-                            ? "bg-primary hover:bg-primary/90 text-white shadow-[0_0_20px_rgba(153,27,84,0.3)] hover:shadow-[0_0_30px_rgba(153,27,84,0.5)]"
-                            : "bg-white/10 hover:bg-white/15 text-foreground border border-white/10"
-                        }`}
-                      >
-                        Subscribe — {plan.price}/mo
-                      </Button>
-                    </Link>
+                    <Button
+                      disabled
+                      className="w-full rounded-full py-5 text-base font-medium"
+                    >
+                      Payments pending setup
+                    </Button>
                   )}
                 </div>
               </Card>

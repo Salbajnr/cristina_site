@@ -44,7 +44,7 @@ export function RightSidebar() {
               </Button>
             </Link>
             <p className="text-xs text-muted-foreground flex items-center justify-center gap-1">
-              <ShieldCheck className="w-3 h-3" /> Cancel anytime · Secure checkout
+              <ShieldCheck className="w-3 h-3" /> Payments are currently unavailable
             </p>
           </div>
         </CardContent>

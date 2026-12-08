@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useUserAuth } from "@/hooks/use-user-auth";
 import { useGetProfile } from "@workspace/api-client-react";
@@ -17,6 +17,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { supabase } from "@/lib/supabase";
 
 interface CreatorLayoutProps {
   children: ReactNode;
@@ -26,15 +27,40 @@ export default function CreatorLayout({ children }: CreatorLayoutProps) {
   const [location, setLocation] = useLocation();
   const { data: profile } = useGetProfile();
   const { user, isLoadingUser, logout, logoutLoading } = useUserAuth();
+  const [isCreatorLoading, setIsCreatorLoading] = useState(true);
+  const [isCreator, setIsCreator] = useState(false);
 
   useEffect(() => {
-    if (!isLoadingUser && !user) {
+    let active = true;
+    if (isLoadingUser) return;
+    if (!user) {
+      setIsCreator(false);
+      setIsCreatorLoading(false);
       setLocation("/creator/login");
+      return;
     }
+
+    setIsCreatorLoading(true);
+    void supabase
+      .from("creator_roles")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle()
+      .then(({ data, error }) => {
+        if (!active) return;
+        const authorized = !error && Boolean(data);
+        setIsCreator(authorized);
+        setIsCreatorLoading(false);
+        if (!authorized) setLocation("/creator/login");
+      });
+
+    return () => {
+      active = false;
+    };
   }, [isLoadingUser, location, setLocation, user]);
 
-  if (isLoadingUser || !user) {
-    return null; // Will redirect
+  if (isLoadingUser || isCreatorLoading || !user || !isCreator) {
+    return null;
   }
 
   const handleLogout = () => {

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "./use-toast";
 import { supabase } from "@/lib/supabase";
+import { syncAccountBookmarks } from "@/lib/bookmarks";
 
 const AUTH_QUERY_KEY = ["auth/me"];
 export const USER_TOKEN_STORAGE_KEY = "user_token";
@@ -27,6 +28,9 @@ export function useUserAuth() {
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       setStoredToken(session?.access_token ?? null);
+      if (session?.access_token) {
+        void syncAccountBookmarks();
+      }
       if (event !== "INITIAL_SESSION") {
         void queryClient.invalidateQueries({ queryKey: AUTH_QUERY_KEY });
       }

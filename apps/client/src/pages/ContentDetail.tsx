@@ -180,11 +180,13 @@ export default function ContentDetail() {
                     This post is locked. Subscribe or purchase to reveal the full content.
                   </p>
                   
-                  <Link to={`/checkout?contentId=${content.id}`}>
-                    <Button size="lg" className="rounded-full bg-primary hover:bg-primary/90 text-white font-semibold text-lg px-12 shadow-[0_0_20px_rgba(153,27,84,0.5)]">
-                      Unlock for ${content.price.toFixed(2)}
-                    </Button>
-                  </Link>
+                  <Button
+                    size="lg"
+                    disabled
+                    className="rounded-full bg-primary/60 text-white font-semibold text-lg px-12"
+                  >
+                    Payment unavailable
+                  </Button>
                 </div>
               )}
             </div>

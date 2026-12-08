@@ -3,6 +3,27 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export interface Database {
   public: {
     Tables: {
+      bookmarks: {
+        Row: {
+          id: number;
+          user_id: string;
+          content_id: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: number;
+          user_id: string;
+          content_id: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: number;
+          user_id?: string;
+          content_id?: number;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
       creator_roles: {
         Row: {
           user_id: string;

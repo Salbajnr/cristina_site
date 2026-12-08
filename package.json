@@ -7,6 +7,13 @@
     "build": "pnpm run typecheck && pnpm -r --if-present run build",
     "start": "node --enable-source-maps ./artifacts/api-server/dist/index.mjs",
     "dev": "pnpm --filter @workspace/cristina-site run dev",
+    "supabase:start": "pnpm supabase start",
+    "supabase:stop": "pnpm supabase stop",
+    "supabase:status": "pnpm supabase status",
+    "supabase:reset": "pnpm supabase db reset",
+    "supabase:push": "pnpm supabase db push",
+    "supabase:diff": "pnpm supabase db diff",
+    "supabase:types": "pnpm supabase gen types typescript --local > apps/client/src/lib/database.types.ts",
     "typecheck:libs": "tsc --build",
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
   },

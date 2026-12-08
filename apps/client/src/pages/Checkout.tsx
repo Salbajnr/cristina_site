@@ -97,6 +97,11 @@ export default function Checkout() {
       <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-accent/20 rounded-full blur-[120px] z-0 pointer-events-none" />
 
       <div className="w-full max-w-md z-10">
+        <Card className="mb-6 border-amber-500/30 bg-amber-500/10">
+          <CardContent className="p-4 text-sm text-amber-100">
+            Payment checkout is pending Stripe configuration and is currently unavailable.
+          </CardContent>
+        </Card>
         <Button
           variant="ghost"
           className="mb-8 text-muted-foreground hover:text-foreground"
@@ -168,17 +173,10 @@ export default function Checkout() {
 
               <Button
                 onClick={handleStripeCheckout}
-                disabled={isLoading || isLoadingContent || !canCheckout}
+                disabled
                 className="w-full h-14 rounded-xl bg-primary hover:bg-primary/90 text-white text-lg font-medium shadow-[0_0_20px_rgba(153,27,84,0.4)]"
               >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Processing...
-                  </>
-                ) : (
-                  "Continue to Payment"
-                )}
+                Payments Pending Setup
               </Button>
 
               <p className="text-xs text-center text-muted-foreground flex items-center justify-center gap-1.5">

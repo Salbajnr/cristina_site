@@ -3,7 +3,7 @@ import { ContentItem } from "@workspace/api-client-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Bookmark, Lock, Heart, MessageCircle, Play } from "lucide-react";
 import { Link } from "wouter";
-import { getBookmarks, subscribeToBookmarks, toggleBookmark } from "@/lib/bookmarks";
+import { getBookmarks, subscribeToBookmarks, toggleAccountBookmark } from "@/lib/bookmarks";
 import { useToast } from "@/hooks/use-toast";
 
 export function ContentCard({ content }: { content: ContentItem }) {
@@ -12,10 +12,10 @@ export function ContentCard({ content }: { content: ContentItem }) {
   const [bookmarked, setBookmarked] = useState(() => getBookmarks().includes(content.id));
   const { toast } = useToast();
 
-  const handleBookmark = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleBookmark = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     event.stopPropagation();
-    const isBookmarked = toggleBookmark(content.id);
+    const isBookmarked = await toggleAccountBookmark(content.id);
     setBookmarked(isBookmarked);
     toast({
       title: isBookmarked ? "Saved to bookmarks" : "Removed from bookmarks",
